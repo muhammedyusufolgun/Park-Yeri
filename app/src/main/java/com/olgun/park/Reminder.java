@@ -1,0 +1,3 @@
+package com.olgun.park;
+import android.app.*;import android.content.*;
+public class Reminder extends BroadcastReceiver {public void onReceive(Context c,Intent i){NotificationManager n=(NotificationManager)c.getSystemService(Context.NOTIFICATION_SERVICE);n.createNotificationChannel(new NotificationChannel("park","Park hatırlatması",NotificationManager.IMPORTANCE_HIGH));PendingIntent p=PendingIntent.getActivity(c,0,new Intent(c,MainActivity.class),PendingIntent.FLAG_IMMUTABLE);n.notify(1,new Notification.Builder(c,"park").setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle("Araç Park Yeri").setContentText("Park sürenizi kontrol edin.").setContentIntent(p).setAutoCancel(true).build());}}
